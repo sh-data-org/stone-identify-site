@@ -164,33 +164,51 @@ test('names home, legacy directories, articles and missing pages on direct entry
   }
 });
 
-test('slag guide uses its own page title on direct entry and from the basalt guide', () => {
-  const basaltPath = '/guides/vesicular-basalt/';
-  const slagPath = '/guides/industrial-slag-identification/';
-  const route = routes.find(({ path }) => path === slagPath);
-  assert(route);
-  const title = `${route.title} | Stone Identifier`;
-  const url = acquisition.acquisition.siteUrl + slagPath;
-  const basaltUrl = acquisition.acquisition.siteUrl + basaltPath;
-  const basalt = visit({ url: basaltUrl, consent: 'granted' });
-  const link = new TestElement();
-  link.href = `${url}#slag-basalt-photos`;
-  basalt.document.click(link);
-  const click = parameters(basalt.commands.find(([, name]) => name === 'site_click'));
-  assert.equal(click.page_path, basaltPath);
-  assert.equal(click.click_destination, slagPath);
+const articleNavigationCases = [
+  {
+    from: '/guides/vesicular-basalt/',
+    to: '/guides/industrial-slag-identification/',
+    fragment: '#slag-basalt-photos',
+    title: 'Is This Industrial Slag? How to Tell It From a Rock',
+  },
+  {
+    from: '/guides/limestone-rock/',
+    to: '/comparisons/oolitic-limestone-vs-sandstone/',
+    fragment: '#section-2',
+    title: 'Oolitic Limestone vs. Sandstone and Fossiliferous Limestone',
+  },
+  {
+    from: '/guides/black-shiny-rock-identification/',
+    to: '/guides/biotite-mica-identification/',
+    fragment: '',
+    title: 'What Is Black Mica? How to Identify Biotite Flakes in Rock',
+  },
+];
 
-  for (const referrer of ['', basaltUrl]) {
-    const page = visit({ url: referrer ? link.href : url, title, referrer, consent: 'granted' });
-    const view = parameters(page.commands.find(([, name]) => name === 'page_view'));
-    assert.equal(
-      view.page_title,
-      'Is This Industrial Slag? How to Tell It From a Rock | Stone Identifier',
-    );
-    assert.equal(view.page_path, slagPath);
-    assert.equal(view.page_referrer, referrer);
-  }
-});
+for (const { from, to, fragment, title: expectedTitle } of articleNavigationCases) {
+  test(`${expectedTitle} reports its own title on direct and linked visits`, () => {
+    const route = routes.find(({ path }) => path === to);
+    assert(route);
+    const title = `${route.title} | Stone Identifier`;
+    const url = acquisition.acquisition.siteUrl + to;
+    const sourceUrl = acquisition.acquisition.siteUrl + from;
+    const source = visit({ url: sourceUrl, consent: 'granted' });
+    const link = new TestElement();
+    link.href = url + fragment;
+    source.document.click(link);
+    const click = parameters(source.commands.find(([, name]) => name === 'site_click'));
+    assert.equal(click.page_path, from);
+    assert.equal(click.click_destination, to);
+
+    for (const referrer of ['', sourceUrl]) {
+      const page = visit({ url: referrer ? link.href : url, title, referrer, consent: 'granted' });
+      const view = parameters(page.commands.find(([, name]) => name === 'page_view'));
+      assert.equal(view.page_title, `${expectedTitle} | Stone Identifier`);
+      assert.equal(view.page_path, to);
+      assert.equal(view.page_referrer, referrer);
+    }
+  });
+}
 
 test('no analytics or attribution storage before consent or after rejection', () => {
   const page = visit();
