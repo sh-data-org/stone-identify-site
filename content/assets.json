@@ -591,5 +591,38 @@
     "reviewed": true,
     "originalUrl": "https://geodil.dperkins.org/i/513.jpg",
     "description": "Original specimen photo resized for the web."
+  },
+  {
+    "path": "/images/biotite-feldspar-namibia.jpg",
+    "alt": "Dark reflective biotite book with stepped edges against pink orthoclase feldspar from Eureka Farm, Namibia",
+    "credit": "Rob Lavinsky, iRocks.com",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Biotite-201328.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "reviewed": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Biotite-201328.jpg",
+    "description": "Original specimen photograph. Biotite intergrown with orthoclase from Eureka Farm, Namibia."
+  },
+  {
+    "path": "/images/biotite-granite-specimen.jpg",
+    "alt": "Dark grains in a pale biotite granite specimen",
+    "credit": "Amcyrus2012",
+    "license": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Biotite_Granite.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "reviewed": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Biotite_Granite.JPG",
+    "description": "Original specimen photograph resized and recompressed for the website."
+  },
+  {
+    "path": "/images/biotite-muscovite-ruggles.jpg",
+    "alt": "Dark biotite and silvery muscovite flakes from the Ruggles Pegmatite Mine",
+    "credit": "James St. John",
+    "license": "CC BY 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muscovite_mica_%26_biotite_mica_derived_from_pegmatitic_granite_%28Ruggles_Pegmatite%2C_Devonian%3B_Ruggles_Pegmatite_Mine%2C_New_Hampshire%2C_USA%29_1_%288291623644%29.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "reviewed": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/86/Muscovite_mica_%26_biotite_mica_derived_from_pegmatitic_granite_%28Ruggles_Pegmatite%2C_Devonian%3B_Ruggles_Pegmatite_Mine%2C_New_Hampshire%2C_USA%29_1_%288291623644%29.jpg",
+    "description": "Specimen photograph resized and recompressed. Dark biotite and pale muscovite derived from the Ruggles pegmatite."
   }
 ]
