@@ -68,7 +68,7 @@ export function ArticlePage({ article }: { article: ArticleContent }) {
             {hasInlineDownload ? (
               <div className="article-reading prose">
                 <div dangerouslySetInnerHTML={{ __html: html.slice(0, inlineDownloadIndex) }} />
-                <div className="article-inline-download">
+                <div className="article-inline-download" data-nosnippet="">
                   {article.inlineDownloadLabel ? (
                     <Download placement="article" label={article.inlineDownloadLabel} />
                   ) : (
