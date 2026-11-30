@@ -20,7 +20,7 @@ function PageHead({ route }: { route: Route }) {
       <link rel="canonical" href={canonical} />
       <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
       <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-      {route.noindex && <meta name="robots" content="noindex,follow" />}
+      <meta name="robots" content={route.noindex ? 'noindex,follow' : 'max-image-preview:large'} />
       <meta property="og:title" content={route.title} />
       <meta property="og:description" content={route.description} />
       <meta property="og:url" content={canonical} />

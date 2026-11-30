@@ -7,7 +7,7 @@ type Props = {
 
 export function AppDownloadCard({ placement, compact = false }: Props) {
   return (
-    <section className={`app-download-card${compact ? ' app-download-card--compact' : ''}`}>
+    <section data-nosnippet="" className={`app-download-card${compact ? ' app-download-card--compact' : ''}`}>
       <div className="app-download-identity">
         <img
           className="app-icon"
