@@ -1283,5 +1283,32 @@
       }
     ],
     "updated": "2026-11-29"
+  },
+  {
+    "id": "f9551ebb-a93d-46ae-b103-0e8f1ac1d6d4",
+    "published": "2026-12-13",
+    "updated": "2026-12-13",
+    "cluster": "metamorphic-rocks",
+    "targetKeyword": "schist vs gneiss",
+    "slug": "schist-vs-gneiss",
+    "category": "comparisons",
+    "title": "Schist or Gneiss? How to Read the Sparkle and Bands in Your Rock",
+    "description": "Compare real schist and gneiss photos. Follow mineral bands around an edge, look for aligned mica flakes and take two useful photos of your specimen.",
+    "answer": "Turn the specimen so you can see an edge as well as the shiny face. Schist often shows visible flakes of mica aligned in roughly the same direction. Gneiss commonly shows minerals separated into light and dark bands. One bright reflection or one dark stripe is too little evidence to name the rock.",
+    "image": {
+      "path": "/images/banded-gneiss.jpg",
+      "alt": "Gneiss hand sample with pale lenses and repeated dark bands beside a five-centimeter scale"
+    },
+    "sources": [
+      {
+        "title": "National Park Service, metamorphic rock identification chart, page 48",
+        "url": "https://www.nps.gov/romo/learn/education/upload/Geology-Teacher-Guide-for-web.pdf#page=48"
+      },
+      {
+        "title": "National Park Service, gneiss at Black Canyon of the Gunnison",
+        "url": "https://www.nps.gov/blca/learn/nature/gneiss.htm"
+      }
+    ],
+    "body": "## Compare the bands in gneiss with the layers in schist\n\nIn the gneiss above, follow the broad cream-colored band near the top. It narrows and swells across the specimen. Several thinner dark bands below follow a similar path. The change in color comes from groups of different minerals.\n\n![Mica schist specimen 187 with a rippled surface and thin layers along the lower edge](/images/mica-schist-geodil.jpg)\n\nLook along the lower edge of the schist in this photo. The layers undulate together like the edges of a stack of paper. This particular sample is fine grained. The [Geoscience Digital Image Library](https://commons.wikimedia.org/wiki/File:Mica_schist_(GeoDIL_number_-_425).jpg) identifies mica under the microscope, but individual flakes are hard to pick out by eye. A rock can be schist even when the sparkle is subtle.\n\n## What to check on your specimen\n\n| Look at | More consistent with schist | More consistent with gneiss |\n|---|---|---|\n| The broad face | Many small flakes glint as you tilt the surface. | Light and dark mineral groups form distinct areas. |\n| A second face or edge | The orientation of the flakes is visible from another angle. | The bands continue through the specimen and may bend. |\n| What to photograph | One close-up showing individual flakes, plus the whole sample. | A wider view showing repeated bands, plus an edge showing how they continue. |\n\n## Start with the pattern, then inspect a grain\n\nOn a dry specimen in diffuse daylight, look across several centimetres before zooming in. A close-up of a single shiny mica flake can help identify the mineral. It tells you much less about the rock containing it. Schist and gneiss describe the texture of the whole rock. The same mineral can occur in both.\n\nIf you see repeated pale and dark zones, follow one around an existing edge. If the effect disappears as soon as you rotate the rock, you may have been looking at a reflection. If individual flakes are too small to resolve, record that observation instead of forcing a choice between these two names. Some metamorphic rocks have a sheen from microscopic mica, and some specimens show both aligned flakes and banding.\n\n## Two photos that make a follow-up identification easier\n\nTake a photo of the whole rock next to a ruler. Then take a second photo from the side, with the surface dry and the light coming from an angle. Use an existing exposed edge. A polished face, wet surface or tiny fragment can hide the pattern that separates these rock types.\n\nIf the specimen looks glossy like glass rather than flaky or banded, start with the [black shiny rock photo chart](/guides/black-shiny-rock-identification/). For a closer look at the individual dark flakes, use the [biotite mica guide](/guides/biotite-mica-identification/). Use the two views together when requesting an identification, and keep the result provisional if the texture is unclear."
   }
 ]
