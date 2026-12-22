@@ -8,6 +8,7 @@ import { relatedArticles } from '../features/articles/related';
 
 export function ArticlePage({ article }: { article: ArticleContent }) {
   const { html, headings } = renderArticle(article.body);
+  const inlinePhotos = article.image.placement === 'body';
   const secondSection = headings[1];
   const inlineDownloadIndex = secondSection ? html.indexOf(`<h2 id="${secondSection.id}">`) : -1;
   const hasInlineDownload = inlineDownloadIndex > 0;
@@ -47,14 +48,16 @@ export function ArticlePage({ article }: { article: ArticleContent }) {
             )}
           </p>
         </header>
-        <div className="reading-layout">
+        <div className={inlinePhotos ? 'reading-layout reading-layout--inline' : 'reading-layout'}>
           <div>
-            <figure className="article-hero">
-              <img src={article.image.path} alt={article.image.alt} width="960" height="640" />
-              <figcaption>
-                {article.image.alt} · <a href="/credits/">Photo credit and license</a>
-              </figcaption>
-            </figure>
+            {!inlinePhotos && (
+              <figure className="article-hero">
+                <img src={article.image.path} alt={article.image.alt} width="960" height="640" />
+                <figcaption>
+                  {article.image.alt} · <a href="/credits/">Photo credit and license</a>
+                </figcaption>
+              </figure>
+            )}
             <details className="article-toc" open>
               <summary>In this guide</summary>
               <ol>
@@ -107,9 +110,11 @@ export function ArticlePage({ article }: { article: ArticleContent }) {
             </section>
             <AppDownloadCard placement="article-end" />
           </div>
-          <aside className="download-aside">
-            <AppDownloadCard placement="sidebar" compact />
-          </aside>
+          {!inlinePhotos && (
+            <aside className="download-aside">
+              <AppDownloadCard placement="sidebar" compact />
+            </aside>
+          )}
         </div>
       </article>
     </Site>

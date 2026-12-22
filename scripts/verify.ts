@@ -66,6 +66,15 @@ for (const article of articles) {
   const html = await readFile(join(root, path, 'index.html'), 'utf8');
   assert(sitemap.includes(`https://stoneidentify.app${path}`));
   assert(!html.includes('noindex'));
+  if (article.image.placement === 'body') {
+    const prompt = html.indexOf('class="article-inline-download"');
+    assert(prompt > 0, path);
+    assert(!html.includes('class="download-aside"'), path);
+    const beforePrompt = html.slice(0, prompt);
+    assert(!beforePrompt.includes('class="article-hero"'), path);
+    assert(beforePrompt.includes(`src="${article.image.path}"`), path);
+    assert.equal(beforePrompt.match(/class="inline-photo"/g)?.length, 2, path);
+  }
   assert((html.match(/<h2[\s>]/g) || []).length >= 4);
   const schemaText = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1];
   assert(schemaText);
