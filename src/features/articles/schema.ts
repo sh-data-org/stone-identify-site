@@ -31,6 +31,7 @@ export const articleSchema = z
     image: z.object({
       path: z.string().regex(/^\/images\/[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp)$/),
       alt: z.string().min(5),
+      placement: z.literal('body').optional(),
     }),
     sources: z
       .array(z.object({ title: z.string().min(1), url: z.url().startsWith('https://') }))

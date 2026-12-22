@@ -171,6 +171,18 @@
   display: none;
 }
 
+@media screen and (min-width: 761px) {
+  .reading-layout--inline {
+    display: block;
+    max-width: 816px;
+    margin-inline: auto;
+  }
+  .reading-layout--inline .article-inline-download {
+    display: block;
+    margin: 24px 0;
+  }
+}
+
 @media screen and (max-width: 760px) {
   .article-inline-download {
     display: block;
