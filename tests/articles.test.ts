@@ -91,3 +91,15 @@ test('photo comparisons preserve reviewed figures and strip arbitrary styling', 
 test('JSON-LD cannot close its script element', () => {
   assert(!jsonLd({ headline: '</script><script>alert(1)</script>' }).includes('<'));
 });
+
+test('the flint comparison uses three distinct credited photos with matching sections', () => {
+  const article = articles.find(({ slug }) => slug === 'chert-vs-flint');
+  assert.ok(article?.comparisonPhotos);
+  const paths = article.comparisonPhotos.map(({ path }) => path);
+  assert.equal(new Set(paths).size, 3);
+  const { headings } = renderArticle(article.body);
+  for (const { path, anchor } of article.comparisonPhotos) {
+    assert.ok(headings.some(({ id }) => id === anchor));
+    assert.throws(() => validateArticles([article], assets.filter((asset) => asset.path !== path)));
+  }
+});

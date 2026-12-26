@@ -1,3 +1,4 @@
+import { SpecimenComparison } from '../components/SpecimenComparison';
 import { Download } from '../components/Download';
 import { Site } from '../components/Site';
 import { AppDownloadCard } from '../components/AppDownloadCard';
@@ -48,9 +49,10 @@ export function ArticlePage({ article }: { article: ArticleContent }) {
             )}
           </p>
         </header>
+        {article.comparisonPhotos && <SpecimenComparison photos={article.comparisonPhotos} />}
         <div className={inlinePhotos ? 'reading-layout reading-layout--inline' : 'reading-layout'}>
           <div>
-            {!inlinePhotos && (
+            {!inlinePhotos && !article.comparisonPhotos && (
               <figure className="article-hero">
                 <img src={article.image.path} alt={article.image.alt} width="960" height="640" />
                 <figcaption>

@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650&family=Libre+Caslon+Display&display=swap');
+@import '../components/SpecimenComparison.css';
 :root {
   --paper: #f7f3e9;
   --ink: #142f27;

@@ -20,9 +20,11 @@ export function validateArticles(value: unknown, assets: readonly ImageCredit[])
   const paths = articles.map((article) => `/${article.category}/${article.slug}`);
   if (new Set(paths).size !== paths.length) throw new Error('Article URLs must be unique.');
   for (const article of articles) {
-    const asset = assets.find((image) => image.path === article.image.path);
-    if (!asset?.reviewed || !asset.credit.trim() || !asset.license.trim() || !asset.sourceUrl) {
-      throw new Error(`Article ${article.slug} needs a reviewed, credited hero image.`);
+    for (const { path } of [article.image, ...(article.comparisonPhotos ?? [])]) {
+      const asset = assets.find((image) => image.path === path);
+      if (!asset?.reviewed || !asset.credit.trim() || !asset.license.trim() || !asset.sourceUrl) {
+        throw new Error(`Article ${article.slug} needs a reviewed, credited image at ${path}.`);
+      }
     }
   }
   return articles;
