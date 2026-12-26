@@ -18,6 +18,15 @@ export const articleSchema = z
     displayTitle: z.string().min(5).max(90).optional(),
     description: z.string().min(50).max(180),
     answer: z.string().min(50).max(600),
+    comparisonPhotos: z
+      .array(z.object({
+        path: z.string().startsWith('/images/'),
+        label: z.string().min(1),
+        clue: z.string().min(1),
+        anchor: z.string().regex(/^section-[1-9]\d*$/),
+      }))
+      .length(3)
+      .optional(),
     photoLinks: z
       .array(
         z.object({
